@@ -23,7 +23,7 @@ It runs [timothymiller/cloudflare-ddns](https://github.com/timothymiller/cloudfl
 **3. Connect to the gateway over SSH as `root` and run:**
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Nerdtality/udm-cloudflare-ddns/main/udm-ddns.sh | bash -s install
+curl -fsSL https://raw.githubusercontent.com/Nerdtality/unifi-gateway-ddns/main/unifi-ddns.sh | bash -s install
 ```
 
 **4. Answer the questions:**
@@ -47,17 +47,17 @@ The script saves itself on the gateway, so after installing you can run:
 
 | Command | What it does |
 |---|---|
-| `/data/udm-ddns.sh status` | Shows the service, settings and recent log |
-| `/data/udm-ddns.sh config` | Changes the hostnames, IPv4/IPv6, WAN or token |
-| `/data/udm-ddns.sh update` | Installs a new version of the program if there is one |
-| `/data/udm-ddns.sh auto-update off` | Stops the weekly updates. `on` starts them again. |
-| `/data/udm-ddns.sh install` | Repairs the installation, using your saved settings |
-| `/data/udm-ddns.sh uninstall` | Removes everything, including the saved token |
+| `/data/unifi-ddns.sh status` | Shows the service, settings and recent log |
+| `/data/unifi-ddns.sh config` | Changes the hostnames, IPv4/IPv6, WAN or token |
+| `/data/unifi-ddns.sh update` | Installs a new version of the program if there is one |
+| `/data/unifi-ddns.sh auto-update off` | Stops the weekly updates. `on` starts them again. |
+| `/data/unifi-ddns.sh install` | Repairs the installation, using your saved settings |
+| `/data/unifi-ddns.sh uninstall` | Removes everything, including the saved token |
 
 You can also uninstall with one line:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Nerdtality/udm-cloudflare-ddns/main/udm-ddns.sh | bash -s uninstall
+curl -fsSL https://raw.githubusercontent.com/Nerdtality/unifi-gateway-ddns/main/unifi-ddns.sh | bash -s uninstall
 ```
 
 Uninstalling leaves your DNS records as they are. Delete the API token in Cloudflare if nothing else uses it.
@@ -67,7 +67,7 @@ Uninstalling leaves your DNS records as they are. Delete the API token in Cloudf
 An update may remove the service. If `status` does not show `active`, run:
 
 ```sh
-/data/udm-ddns.sh install
+/data/unifi-ddns.sh install
 ```
 
 If that file is gone too, use the one-line install again.

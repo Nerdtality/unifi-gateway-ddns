@@ -1,12 +1,12 @@
 #!/bin/bash
-# Tests udm-ddns.sh with real downloads and a fake systemd. Run on any computer: bash test.sh
+# Tests unifi-ddns.sh with real downloads and a fake systemd. Run on any computer: bash test.sh
 set -uo pipefail
 SRC=$(cd "$(dirname "$0")" && pwd)
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 mkdir "$T/data" "$T/units" "$T/bin" "$T/dl"
-S=$T/dl/udm-ddns.sh
-sed "s#^SELF=.*#SELF=$T/data/udm-ddns.sh#; s#^BIN=.*#BIN=$T/data/cloudflare-ddns#; s#^UNITS=.*#UNITS=$T/units#
-  s#^TTY=.*#TTY=$T/tty#; s#-d /data#-d $T/data#; s/sleep [0-9]*/sleep 0/" "$SRC/udm-ddns.sh" >"$S"
+S=$T/dl/unifi-ddns.sh
+sed "s#^SELF=.*#SELF=$T/data/unifi-ddns.sh#; s#^BIN=.*#BIN=$T/data/cloudflare-ddns#; s#^UNITS=.*#UNITS=$T/units#
+  s#^TTY=.*#TTY=$T/tty#; s#-d /data#-d $T/data#; s/sleep [0-9]*/sleep 0/" "$SRC/unifi-ddns.sh" >"$S"
 
 export REAL_CURL T; REAL_CURL=$(command -v curl)
 cat >"$T/bin/curl" <<'EOF'
@@ -16,7 +16,7 @@ if [[ "$*" == *cdn-cgi/trace* ]]; then
   w=1; [[ "$*" == *eth9* ]] && w=2
   [[ $1 == -4 ]] && echo ip=192.0.2.$w || echo ip=2001:db8::$w; exit 0
 fi
-if [[ "$*" == *raw.githubusercontent.com* ]]; then while [[ $1 != -o ]]; do shift; done; cp "$T/dl/udm-ddns.sh" "$2"; exit; fi
+if [[ "$*" == *raw.githubusercontent.com* ]]; then while [[ $1 != -o ]]; do shift; done; cp "$T/dl/unifi-ddns.sh" "$2"; exit; fi
 [[ -n ${FAKE_OFFLINE:-} ]] && exit 6
 exec "$REAL_CURL" "$@"
 EOF
@@ -57,12 +57,12 @@ run bash "$S" update;               ok "update needs an install first" '[[ $RC =
 answers tok 'bad host';  run piped install; ok "rejects a bad hostname" '[[ $RC == 1 && ! -e $B.env ]] && tidy'
 answers 'x"y'; run piped install; ok "rejects a bad token" '[[ $RC == 1 && ! -e $B.env ]] && tidy'
 answers tok1 vpn.example.com '' '' ''; FAKE_RC=1 run piped install; ok "failed test installs nothing" '[[ $RC == 1 && ! -e $B && ! -e $B.env && -z $(ls "$T/units") ]] && tidy'
-answers tok1 vpn.example.com '' '' ''; run piped install; ok "one-line install" '[[ $RC == 0 && $OUT == *INSTALLED* && -s $B && -x $D/udm-ddns.sh && $(ls "$T/units" | wc -l) == 3 ]] && tidy'
+answers tok1 vpn.example.com '' '' ''; run piped install; ok "one-line install" '[[ $RC == 0 && $OUT == *INSTALLED* && -s $B && -x $D/unifi-ddns.sh && $(ls "$T/units" | wc -l) == 3 ]] && tidy'
 ok "settings saved" 'grep -qx DOMAINS=vpn.example.com "$B.env" && grep -qx CLOUDFLARE_API_TOKEN=tok1 "$B.env"'
 ok "says which WAN it found" '[[ $OUT == *"WAN: eth8 (only one connected)"* ]]'
 ok "token is never printed" '[[ $OUT != *tok1* ]]'
 ok "weekly updates on" 'grep -q "enable --now cloudflare-ddns-update.timer" "$T/calls"'
-X=$D/udm-ddns.sh
+X=$D/unifi-ddns.sh
 run bash "$X" status;               ok "status" '[[ $RC == 0 && $OUT == *vpn.example.com* && $OUT != *tok1* ]]'
 run bash "$X" update;               ok "update when current" '[[ $RC == 0 && $OUT == Already* ]] && tidy'
 old; run bash "$X" update;          ok "update replaces an old version" '[[ $RC == 0 && $OUT == *UPDATED* && $(head -c3 "$B") != "#!/" ]] && tidy'

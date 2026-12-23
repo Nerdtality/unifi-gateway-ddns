@@ -3,8 +3,8 @@
 # Runs https://github.com/timothymiller/cloudflare-ddns as a normal service.
 set -uo pipefail
 
-SCRIPT_URL=https://raw.githubusercontent.com/Nerdtality/udm-cloudflare-ddns/main/udm-ddns.sh
-SELF=/data/udm-ddns.sh
+SCRIPT_URL=https://raw.githubusercontent.com/Nerdtality/unifi-gateway-ddns/main/unifi-ddns.sh
+SELF=/data/unifi-ddns.sh
 BIN=/data/cloudflare-ddns
 UNITS=/etc/systemd/system
 TTY=/dev/tty
@@ -164,7 +164,7 @@ do_update() (
 
 # Keeps a copy of this script on the gateway for later commands.
 save_self() {
-  if [[ -f $0 && $(basename "$0") == udm-ddns.sh ]]; then
+  if [[ -f $0 && $(basename "$0") == unifi-ddns.sh ]]; then
     [[ $0 -ef $SELF ]] || cp "$0" "$SELF" || die "could not save the script"
   else
     { curl -fsSL -m 30 "$SCRIPT_URL" -o "$SELF.new" && bash -n "$SELF.new" && mv -f "$SELF.new" "$SELF"; } ||
