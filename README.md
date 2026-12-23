@@ -120,6 +120,10 @@ UniFi's updater sent its requests over IPv4 in our testing, so the IPv6 record w
 
 `bash test.sh` runs every command on any computer, using real downloads and a simulated gateway.
 
+## Credits
+
+The DDNS program is [cloudflare-ddns](https://github.com/timothymiller/cloudflare-ddns) by [Timothy Miller](https://github.com/timothymiller) and its contributors. It does the real work of finding your addresses and updating Cloudflare. This project only installs it on UniFi gateways and keeps it updated, and is not affiliated with it.
+
 ## License
 
-[MIT](LICENSE)
+This installer is licensed under [MIT](LICENSE). cloudflare-ddns is a separate project under its own license (GPL-3.0).
